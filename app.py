@@ -12,7 +12,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS styling for metric cards, typography, tooltips, and visual containers[cite: 6]
+# Custom CSS styling for metric cards, typography, light tooltips, and visual containers[cite: 6]
 st.markdown("""
     <style>
     .metric-card {
@@ -50,28 +50,34 @@ st.markdown("""
         margin-bottom: 10px;
     }
 
-    /* Tooltip Popup Highlighting & Accent Styling */
+    /* Tooltip Popup Box Styling (Light Theme) */
     div[data-baseweb="tooltip"], 
     div[role="tooltip"], 
     [data-testid="stTooltipContent"] {
-        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+        background: #ffffff !important;
         border: 2px solid #4e73df !important;
         border-radius: 10px !important;
         padding: 14px 18px !important;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3) !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
     }
+
+    /* Tooltip Text Color */
     div[data-baseweb="tooltip"] *, 
     div[role="tooltip"] *, 
     [data-testid="stTooltipContent"] * {
-        color: #f8fafc !important;
+        color: #1e293b !important;
         font-size: 0.92rem !important;
         line-height: 1.5 !important;
     }
+
+    /* Tooltip Bold / Highlighted Text */
     div[data-baseweb="tooltip"] strong, 
     div[role="tooltip"] strong {
-        color: #60a5fa !important;
+        color: #1d4ed8 !important;
         font-weight: 700 !important;
     }
+
+    /* Tooltip Help (?) Icon Color */
     div[data-testid="stTooltipIcon"] svg {
         fill: #4e73df !important;
     }
@@ -512,7 +518,7 @@ elif page == "Interventions & Insights":
         """, unsafe_allow_html=True)
 
 # -----------------------------------------------------------------------------
-# Page 5: Self-Assessment & Personal Recommendations (ENHANCED INSIGHTS)[cite: 6]
+# Page 5: Self-Assessment & Personal Recommendations[cite: 6]
 # -----------------------------------------------------------------------------
 elif page == "Self-Assessment & Recommendations":
     st.title("Personal Wellbeing Self-Assessment")
@@ -549,7 +555,7 @@ elif page == "Self-Assessment & Recommendations":
                 )
             )
             # Inline button nested inside the Section 2 column[cite: 6]
-            calc_btn = st.form_submit_button(" Calculate Anxiety Score", type="secondary")
+            calc_btn = st.form_submit_button("Calculate Anxiety Score", type="secondary")
 
         with col_f5:
             user_support = st.radio("Currently Seeking Therapy / Mental Support?", ["Yes", "No"])
