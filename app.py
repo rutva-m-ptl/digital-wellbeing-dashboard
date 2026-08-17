@@ -523,7 +523,7 @@ elif page == "Self-Assessment & Recommendations":
                 )
             )
             # Inline button nested inside the Section 2 column
-            calc_btn = st.form_submit_button("🧮 Calculate Anxiety Score", type="secondary")
+            calc_btn = st.form_submit_button(" Calculate Anxiety Score", type="secondary")
 
         with col_f5:
             user_support = st.radio("Currently Seeking Therapy / Mental Support?", ["Yes", "No"])
