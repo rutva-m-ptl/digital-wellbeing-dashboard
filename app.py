@@ -633,19 +633,19 @@ elif page == "Self-Assessment & Recommendations":
 
         recs = []
         if user_screen > peer_avg_screen:
-            recs.append(f"📱 **Target Screen Reduction:** Your daily usage ({user_screen:.1f} hrs) exceeds your peer cohort average ({peer_avg_screen:.1f} hrs). Reducing daily usage by **{user_screen - peer_avg_screen:.1f} hours** is associated with an average **+1.2 point increase** in life satisfaction in this cohort.")
+            recs.append(f" **Target Screen Reduction:** Your daily usage ({user_screen:.1f} hrs) exceeds your peer cohort average ({peer_avg_screen:.1f} hrs). Reducing daily usage by **{user_screen - peer_avg_screen:.1f} hours** is associated with an average **+1.2 point increase** in life satisfaction in this cohort.")
 
         if user_sleep < 7.0 or user_night_use in ["Often", "Always"]:
-            recs.append("🌙 **Blue Light & Circadian Fix:** Frequent late-night screen usage combined with under 7 hours of sleep creates cumulative fatigue. Activating Night Shift / Bedtime mode 60 minutes before bed improves REM quality.")
+            recs.append(" **Blue Light & Circadian Fix:** Frequent late-night screen usage combined with under 7 hours of sleep creates cumulative fatigue. Activating Night Shift / Bedtime mode 60 minutes before bed improves REM quality.")
 
         if user_activity < 4:
-            recs.append("🏃 **Physical Activity Boost:** Increasing exercise from " + str(user_activity) + " to **4+ days/week** is correlated with a **24% lower average anxiety score** across similar demographic profiles.")
+            recs.append(" **Physical Activity Boost:** Increasing exercise from " + str(user_activity) + " to **4+ days/week** is correlated with a **24% lower average anxiety score** across similar demographic profiles.")
 
         if user_anxiety >= 10:
-            recs.append("🧠 **Mental Health Support:** Your anxiety score indicates moderate-to-high tension. " + ("Continuing therapy support is highly encouraged." if user_support == "Yes" else "Consider reaching out to a professional counselor or exploring mindfulness tools like CBT."))
+            recs.append(" **Mental Health Support:** Your anxiety score indicates moderate-to-high tension. " + ("Continuing therapy support is highly encouraged." if user_support == "Yes" else "Consider reaching out to a professional counselor or exploring mindfulness tools like CBT."))
 
         if not recs:
-            recs.append("🎉 **Excellent Balance!** Your habits are well-optimized compared to your peer group. Continue maintaining your active lifestyle and structured screen limits.")
+            recs.append(" **Excellent Balance!** Your habits are well-optimized compared to your peer group. Continue maintaining your active lifestyle and structured screen limits.")
 
         for rec in recs:
             st.info(rec)
