@@ -52,6 +52,40 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
+# Initialize calculated anxiety score state if not present
+if "calculated_anxiety_score" not in st.session_state:
+    st.session_state.calculated_anxiety_score = 8
+
+# -----------------------------------------------------------------------------
+# GAD-7 Calculator Dialog (Pop-up Window)
+# -----------------------------------------------------------------------------
+@st.dialog("GAD-7 Anxiety Score Calculator", width="large")
+def open_gad7_calculator():
+    st.write("Over the **last 2 weeks**, how often have you been bothered by the following problems?")
+    
+    options = {
+        "Not at all": 0,
+        "Several days": 1,
+        "More than half the days": 2,
+        "Nearly every day": 3
+    }
+    
+    q1 = st.radio("1. Feeling nervous, anxious, or on edge", list(options.keys()), index=0, key="gad_q1")
+    q2 = st.radio("2. Not being able to stop or control worrying", list(options.keys()), index=0, key="gad_q2")
+    q3 = st.radio("3. Worrying too much about different things", list(options.keys()), index=0, key="gad_q3")
+    q4 = st.radio("4. Trouble relaxing", list(options.keys()), index=0, key="gad_q4")
+    q5 = st.radio("5. Being so restless that it is hard to sit still", list(options.keys()), index=0, key="gad_q5")
+    q6 = st.radio("6. Becoming easily annoyed or irritable", list(options.keys()), index=0, key="gad_q6")
+    q7 = st.radio("7. Feeling afraid as if something awful might happen", list(options.keys()), index=0, key="gad_q7")
+    
+    if st.button("Calculate & Apply Score", type="primary"):
+        total_score = (
+            options[q1] + options[q2] + options[q3] + 
+            options[q4] + options[q5] + options[q6] + options[q7]
+        )
+        st.session_state.calculated_anxiety_score = total_score
+        st.rerun()
+
 # -----------------------------------------------------------------------------
 # Data Loading & Caching
 # -----------------------------------------------------------------------------
@@ -475,7 +509,7 @@ elif page == "Self-Assessment & Recommendations":
         with col_f4:
             user_anxiety = st.slider(
                 "Anxiety Score (GAD-7 Scale: 0-27)", 
-                0, 27, 8,
+                0, 27, st.session_state.calculated_anxiety_score,
                 help=(
                     "**How to know your GAD-7 Anxiety Score:**\n\n"
                     "The Generalized Anxiety Disorder (GAD-7) assessment asks how often in the last 2 weeks you have experienced 7 items:\n"
@@ -500,6 +534,10 @@ elif page == "Self-Assessment & Recommendations":
             user_night_use = st.selectbox("Late Night Screen Usage", ["Never", "Rarely", "Often", "Always"])
 
         submit_btn = st.form_submit_button("Submit & Analyze My Profile", type="primary")
+
+    # Outside the form: Button to launch the GAD-7 Calculator Pop-up
+    if st.button("🧮 Calculate Anxiety Score (GAD-7 Test)", type="secondary"):
+        open_gad7_calculator()
 
     if submit_btn:
         st.markdown("---")
