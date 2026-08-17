@@ -473,7 +473,27 @@ elif page == "Self-Assessment & Recommendations":
         st.subheader("2. Psychological Indicators")
         col_f4, col_f5, col_f6 = st.columns(3)
         with col_f4:
-            user_anxiety = st.slider("Anxiety Score (GAD-7 Scale: 0-27)", 0, 27, 8)
+            user_anxiety = st.slider(
+                "Anxiety Score (GAD-7 Scale: 0-27)", 
+                0, 27, 8,
+                help=(
+                    "**How to know your GAD-7 Anxiety Score:**\n\n"
+                    "The Generalized Anxiety Disorder (GAD-7) assessment asks how often in the last 2 weeks you have experienced 7 items:\n"
+                    "1. Feeling nervous, anxious, or on edge\n"
+                    "2. Not being able to stop or control worrying\n"
+                    "3. Worrying too much about different things\n"
+                    "4. Trouble relaxing\n"
+                    "5. Being so restless that it is hard to sit still\n"
+                    "6. Becoming easily annoyed or irritable\n"
+                    "7. Feeling afraid as if something awful might happen\n\n"
+                    "**Scoring each question:** 0 (Not at all), 1 (Several days), 2 (More than half the days), 3 (Nearly every day).\n\n"
+                    "Sum your 7 responses to get your score (0–27):\n"
+                    "- **0–4:** Minimal Anxiety\n"
+                    "- **5–9:** Mild Anxiety\n"
+                    "- **10–14:** Moderate Anxiety\n"
+                    "- **15–27:** Severe Anxiety"
+                )
+            )
         with col_f5:
             user_support = st.radio("Currently Seeking Therapy / Mental Support?", ["Yes", "No"])
         with col_f6:
