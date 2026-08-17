@@ -57,28 +57,29 @@ if "calculated_anxiety_score" not in st.session_state:
     st.session_state.calculated_anxiety_score = 8
 
 # -----------------------------------------------------------------------------
-# GAD-7 Calculator Dialog (Pop-up Window)
+# GAD-7 Calculator Dialog (Compact Responsive Pop-up Window)
 # -----------------------------------------------------------------------------
-@st.dialog("GAD-7 Anxiety Score Calculator", width="large")
+@st.dialog("GAD-7 Anxiety Score Calculator", width="small")
 def open_gad7_calculator():
-    st.write("Over the **last 2 weeks**, how often have you been bothered by the following problems?")
+    st.caption("Rate your symptoms over the **last 2 weeks**:")
     
     options = {
-        "Not at all": 0,
-        "Several days": 1,
-        "More than half the days": 2,
-        "Nearly every day": 3
+        "0 - Not at all": 0,
+        "1 - Several days": 1,
+        "2 - More than half the days": 2,
+        "3 - Nearly every day": 3
     }
     
-    q1 = st.radio("1. Feeling nervous, anxious, or on edge", list(options.keys()), index=0, key="gad_q1")
-    q2 = st.radio("2. Not being able to stop or control worrying", list(options.keys()), index=0, key="gad_q2")
-    q3 = st.radio("3. Worrying too much about different things", list(options.keys()), index=0, key="gad_q3")
-    q4 = st.radio("4. Trouble relaxing", list(options.keys()), index=0, key="gad_q4")
-    q5 = st.radio("5. Being so restless that it is hard to sit still", list(options.keys()), index=0, key="gad_q5")
-    q6 = st.radio("6. Becoming easily annoyed or irritable", list(options.keys()), index=0, key="gad_q6")
-    q7 = st.radio("7. Feeling afraid as if something awful might happen", list(options.keys()), index=0, key="gad_q7")
+    q1 = st.selectbox("1. Feeling nervous, anxious, or on edge", list(options.keys()), index=0, key="gad_q1")
+    q2 = st.selectbox("2. Not being able to stop or control worrying", list(options.keys()), index=0, key="gad_q2")
+    q3 = st.selectbox("3. Worrying too much about different things", list(options.keys()), index=0, key="gad_q3")
+    q4 = st.selectbox("4. Trouble relaxing", list(options.keys()), index=0, key="gad_q4")
+    q5 = st.selectbox("5. Being so restless that it is hard to sit still", list(options.keys()), index=0, key="gad_q5")
+    q6 = st.selectbox("6. Becoming easily annoyed or irritable", list(options.keys()), index=0, key="gad_q6")
+    q7 = st.selectbox("7. Feeling afraid as if something awful might happen", list(options.keys()), index=0, key="gad_q7")
     
-    if st.button("Calculate & Apply Score", type="primary"):
+    st.markdown("---")
+    if st.button("Apply Score to Form", type="primary", use_container_width=True):
         total_score = (
             options[q1] + options[q2] + options[q3] + 
             options[q4] + options[q5] + options[q6] + options[q7]
@@ -506,21 +507,14 @@ elif page == "Self-Assessment & Recommendations":
 
         st.subheader("2. Psychological Indicators")
         col_f4, col_f5, col_f6 = st.columns(3)
+        
         with col_f4:
             user_anxiety = st.slider(
                 "Anxiety Score (GAD-7 Scale: 0-27)", 
                 0, 27, st.session_state.calculated_anxiety_score,
                 help=(
                     "**How to know your GAD-7 Anxiety Score:**\n\n"
-                    "The Generalized Anxiety Disorder (GAD-7) assessment asks how often in the last 2 weeks you have experienced 7 items:\n"
-                    "1. Feeling nervous, anxious, or on edge\n"
-                    "2. Not being able to stop or control worrying\n"
-                    "3. Worrying too much about different things\n"
-                    "4. Trouble relaxing\n"
-                    "5. Being so restless that it is hard to sit still\n"
-                    "6. Becoming easily annoyed or irritable\n"
-                    "7. Feeling afraid as if something awful might happen\n\n"
-                    "**Scoring each question:** 0 (Not at all), 1 (Several days), 2 (More than half the days), 3 (Nearly every day).\n\n"
+                    "The Generalized Anxiety Disorder (GAD-7) assessment asks how often in the last 2 weeks you have experienced 7 items.\n\n"
                     "Sum your 7 responses to get your score (0–27):\n"
                     "- **0–4:** Minimal Anxiety\n"
                     "- **5–9:** Mild Anxiety\n"
@@ -528,22 +522,26 @@ elif page == "Self-Assessment & Recommendations":
                     "- **15–27:** Severe Anxiety"
                 )
             )
+            # Inline button nested inside the Section 2 column
+            calc_btn = st.form_submit_button("🧮 Calculate Anxiety Score", type="secondary")
+
         with col_f5:
             user_support = st.radio("Currently Seeking Therapy / Mental Support?", ["Yes", "No"])
         with col_f6:
             user_night_use = st.selectbox("Late Night Screen Usage", ["Never", "Rarely", "Often", "Always"])
 
+        st.markdown("<br>", unsafe_allow_html=True)
         submit_btn = st.form_submit_button("Submit & Analyze My Profile", type="primary")
 
-    # Outside the form: Button to launch the GAD-7 Calculator Pop-up
-    if st.button("🧮 Calculate Anxiety Score (GAD-7 Test)", type="secondary"):
+    # Launch Calculator Pop-up Modal when button inside section 2 is clicked
+    if calc_btn:
         open_gad7_calculator()
 
     if submit_btn:
         st.markdown("---")
 
         # ---------------------------------------------------------------------
-        # 1. NEW COMPUTED METRIC: Personal Digital Wellbeing Index (0 - 100 Score)
+        # 1. COMPUTED METRIC: Personal Digital Wellbeing Index (0 - 100 Score)
         # ---------------------------------------------------------------------
         sleep_pts = min(user_sleep / 8.0, 1.0) * 30
         activity_pts = (user_activity / 7.0) * 20
@@ -567,14 +565,14 @@ elif page == "Self-Assessment & Recommendations":
             status_desc = "High screen time or elevated anxiety levels indicate digital burnout risk. Targeted interventions are recommended."
 
         # ---------------------------------------------------------------------
-        # 2. NEW INSIGHT: Dataset Population Percentile Calculations
+        # 2. INSIGHT: Dataset Population Percentile Calculations
         # ---------------------------------------------------------------------
         screen_percentile = (df_raw['daily_screen_hours'] < user_screen).mean() * 100
         anxiety_percentile = (df_raw['anxiety_score_0to27'] < user_anxiety).mean() * 100
         sleep_percentile = (df_raw['avg_sleep_hours'] < user_sleep).mean() * 100
 
         # ---------------------------------------------------------------------
-        # 3. NEW INSIGHT: Peer Cohort Filtering (Same Age Bracket & Primary Platform)
+        # 3. INSIGHT: Peer Cohort Filtering (Same Age Bracket & Primary Platform)
         # ---------------------------------------------------------------------
         peer_cohort = df_raw[
             (df_raw['age'] >= user_age - 5) & 
@@ -608,7 +606,7 @@ elif page == "Self-Assessment & Recommendations":
                 <div class="metric-value">{screen_percentile:.0f}th Percentile</div>
                 <div style="font-size:0.8rem; color:#6c757d; margin-top:4px;">Higher than {screen_percentile:.0f}% of participants</div>
             </div>
-            """, unsafe_allow_html=True)
+        """, unsafe_allow_html=True)
 
         with c3:
             st.markdown(f"""
@@ -617,7 +615,7 @@ elif page == "Self-Assessment & Recommendations":
                 <div class="metric-value">{100 - anxiety_percentile:.0f}th Percentile</div>
                 <div style="font-size:0.8rem; color:#6c757d; margin-top:4px;">Lower anxiety than {100 - anxiety_percentile:.0f}% of participants</div>
             </div>
-            """, unsafe_allow_html=True)
+        """, unsafe_allow_html=True)
 
         with c4:
             st.markdown(f"""
@@ -626,16 +624,16 @@ elif page == "Self-Assessment & Recommendations":
                 <div class="metric-value">{sleep_percentile:.0f}th Percentile</div>
                 <div style="font-size:0.8rem; color:#6c757d; margin-top:4px;">Sleeps longer than {sleep_percentile:.0f}% of participants</div>
             </div>
-            """, unsafe_allow_html=True)
+        """, unsafe_allow_html=True)
 
         st.markdown("<br>", unsafe_allow_html=True)
 
         # ---------------------------------------------------------------------
-        # 4. NEW VISUAL: Profile Overlay Radar Chart vs. Demographic Cohort
+        # 4. VISUAL: Profile Overlay Radar Chart vs. Demographic Cohort
         # ---------------------------------------------------------------------
         st.subheader(f"Profile Comparison vs. Peers ({user_platform} Users Aged {user_age-5}-{user_age+5})")
 
-        # Normalize metrics to 0-10 scale for visual radar comparison (10 = ideal score)
+        # Normalize metrics to 0-10 scale for visual radar comparison
         user_s_norm = max(0, min(10, (12 - user_screen) / 12 * 10))
         peer_s_norm = max(0, min(10, (12 - peer_avg_screen) / 12 * 10))
 
@@ -685,7 +683,7 @@ elif page == "Self-Assessment & Recommendations":
             st.write(f"- **Physical Activity:** You exercise **{abs(user_activity - peer_cohort['physical_activity_days_per_week'].mean()):.1f} days {'more' if user_activity > peer_cohort['physical_activity_days_per_week'].mean() else 'less'}** per week than peers.")
 
         # ---------------------------------------------------------------------
-        # 5. NEW INSIGHT: Tailored Action Roadmap & Predictive Impact
+        # 5. INSIGHT: Tailored Action Roadmap & Predictive Impact
         # ---------------------------------------------------------------------
         st.subheader("Data-Driven Action Roadmap & Projected Impact")
 
