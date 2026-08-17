@@ -12,7 +12,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS styling for metric cards, typography, and visual containers
+# Custom CSS styling for metric cards, typography, tooltips, and visual containers[cite: 6]
 st.markdown("""
     <style>
     .metric-card {
@@ -49,15 +49,41 @@ st.markdown("""
         color: #333333;
         margin-bottom: 10px;
     }
+
+    /* Tooltip Popup Highlighting & Accent Styling */
+    div[data-baseweb="tooltip"], 
+    div[role="tooltip"], 
+    [data-testid="stTooltipContent"] {
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+        border: 2px solid #4e73df !important;
+        border-radius: 10px !important;
+        padding: 14px 18px !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3) !important;
+    }
+    div[data-baseweb="tooltip"] *, 
+    div[role="tooltip"] *, 
+    [data-testid="stTooltipContent"] * {
+        color: #f8fafc !important;
+        font-size: 0.92rem !important;
+        line-height: 1.5 !important;
+    }
+    div[data-baseweb="tooltip"] strong, 
+    div[role="tooltip"] strong {
+        color: #60a5fa !important;
+        font-weight: 700 !important;
+    }
+    div[data-testid="stTooltipIcon"] svg {
+        fill: #4e73df !important;
+    }
     </style>
 """, unsafe_allow_html=True)
 
-# Initialize calculated anxiety score state if not present
+# Initialize calculated anxiety score state if not present[cite: 6]
 if "calculated_anxiety_score" not in st.session_state:
     st.session_state.calculated_anxiety_score = 8
 
 # -----------------------------------------------------------------------------
-# GAD-7 Calculator Dialog (Compact Responsive Pop-up Window)
+# GAD-7 Calculator Dialog (Compact Responsive Pop-up Window)[cite: 6]
 # -----------------------------------------------------------------------------
 @st.dialog("GAD-7 Anxiety Score Calculator", width="small")
 def open_gad7_calculator():
@@ -88,7 +114,7 @@ def open_gad7_calculator():
         st.rerun()
 
 # -----------------------------------------------------------------------------
-# Data Loading & Caching
+# Data Loading & Caching[cite: 6]
 # -----------------------------------------------------------------------------
 @st.cache_data
 def load_data():
@@ -103,7 +129,7 @@ except Exception as e:
     st.stop()
 
 # -----------------------------------------------------------------------------
-# Sidebar Navigation & Global Filters
+# Sidebar Navigation & Global Filters[cite: 6]
 # -----------------------------------------------------------------------------
 st.sidebar.markdown("<div class='sidebar-header'>NAVIGATION</div>", unsafe_allow_html=True)
 page = st.sidebar.radio(
@@ -121,28 +147,28 @@ page = st.sidebar.radio(
 st.sidebar.markdown("---")
 st.sidebar.markdown("<div class='sidebar-header'>FILTER DATASET</div>", unsafe_allow_html=True)
 
-# Age Filter
+# Age Filter[cite: 6]
 min_age = int(df_raw['age'].min())
 max_age = int(df_raw['age'].max())
 selected_age = st.sidebar.slider("Age Range", min_age, max_age, (min_age, max_age))
 
-# Region Filter
+# Region Filter[cite: 6]
 regions = ["All"] + sorted(list(df_raw['region'].dropna().unique()))
 selected_region = st.sidebar.selectbox("Region", regions)
 
-# Platform Filter
+# Platform Filter[cite: 6]
 platforms = ["All"] + sorted(list(df_raw['most_used_platform'].dropna().unique()))
 selected_platform = st.sidebar.selectbox("Primary Platform", platforms)
 
-# Gender Filter
+# Gender Filter[cite: 6]
 genders = ["All"] + sorted(list(df_raw['gender'].unique()))
 selected_gender = st.sidebar.selectbox("Gender", genders)
 
-# Wellbeing Band Filter
+# Wellbeing Band Filter[cite: 6]
 bands = ["All"] + sorted(list(df_raw['wellbeing_band'].dropna().unique()))
 selected_band = st.sidebar.selectbox("Wellbeing Status", bands)
 
-# Apply Filters
+# Apply Filters[cite: 6]
 filtered_df = df_raw[
     (df_raw['age'] >= selected_age[0]) & 
     (df_raw['age'] <= selected_age[1])
@@ -164,7 +190,7 @@ st.sidebar.markdown("---")
 st.sidebar.caption(f"Showing **{len(filtered_df):,}** of **{len(df_raw):,}** records")
 
 # -----------------------------------------------------------------------------
-# Page 1: Executive Overview
+# Page 1: Executive Overview[cite: 6]
 # -----------------------------------------------------------------------------
 if page == "Executive Overview":
     st.title("Executive Dashboard & Data Overview")
@@ -266,7 +292,7 @@ if page == "Executive Overview":
         st.dataframe(filtered_df.describe().T, use_container_width=True)
 
 # -----------------------------------------------------------------------------
-# Page 2: Habits & Screen Time Analysis
+# Page 2: Habits & Screen Time Analysis[cite: 6]
 # -----------------------------------------------------------------------------
 elif page == "Habits & Screen Time":
     st.title("Screen Time & Usage Habits")
@@ -348,7 +374,7 @@ elif page == "Habits & Screen Time":
             st.plotly_chart(fig, use_container_width=True)
 
 # -----------------------------------------------------------------------------
-# Page 3: Mental Health Deep-Dive
+# Page 3: Mental Health Deep-Dive[cite: 6]
 # -----------------------------------------------------------------------------
 elif page == "Mental Health Deep-Dive":
     st.title("Mental Health & Psychological Indicators")
@@ -417,7 +443,7 @@ elif page == "Mental Health Deep-Dive":
         st.plotly_chart(fig, use_container_width=True)
 
 # -----------------------------------------------------------------------------
-# Page 4: Interventions, Detox & Insights
+# Page 4: Interventions, Detox & Insights[cite: 6]
 # -----------------------------------------------------------------------------
 elif page == "Interventions & Insights":
     st.title("Interventions, Detox & Impact Explorer")
@@ -486,7 +512,7 @@ elif page == "Interventions & Insights":
         """, unsafe_allow_html=True)
 
 # -----------------------------------------------------------------------------
-# Page 5: Self-Assessment & Personal Recommendations (ENHANCED INSIGHTS)
+# Page 5: Self-Assessment & Personal Recommendations (ENHANCED INSIGHTS)[cite: 6]
 # -----------------------------------------------------------------------------
 elif page == "Self-Assessment & Recommendations":
     st.title("Personal Wellbeing Self-Assessment")
@@ -522,7 +548,7 @@ elif page == "Self-Assessment & Recommendations":
                     "- **15–27:** Severe Anxiety"
                 )
             )
-            # Inline button nested inside the Section 2 column
+            # Inline button nested inside the Section 2 column[cite: 6]
             calc_btn = st.form_submit_button(" Calculate Anxiety Score", type="secondary")
 
         with col_f5:
@@ -533,7 +559,7 @@ elif page == "Self-Assessment & Recommendations":
         st.markdown("<br>", unsafe_allow_html=True)
         submit_btn = st.form_submit_button("Submit & Analyze My Profile", type="primary")
 
-    # Launch Calculator Pop-up Modal when button inside section 2 is clicked
+    # Launch Calculator Pop-up Modal when button inside section 2 is clicked[cite: 6]
     if calc_btn:
         open_gad7_calculator()
 
@@ -541,7 +567,7 @@ elif page == "Self-Assessment & Recommendations":
         st.markdown("---")
 
         # ---------------------------------------------------------------------
-        # 1. COMPUTED METRIC: Personal Digital Wellbeing Index (0 - 100 Score)
+        # 1. COMPUTED METRIC: Personal Digital Wellbeing Index (0 - 100 Score)[cite: 6]
         # ---------------------------------------------------------------------
         sleep_pts = min(user_sleep / 8.0, 1.0) * 30
         activity_pts = (user_activity / 7.0) * 20
@@ -565,14 +591,14 @@ elif page == "Self-Assessment & Recommendations":
             status_desc = "High screen time or elevated anxiety levels indicate digital burnout risk. Targeted interventions are recommended."
 
         # ---------------------------------------------------------------------
-        # 2. INSIGHT: Dataset Population Percentile Calculations
+        # 2. INSIGHT: Dataset Population Percentile Calculations[cite: 6]
         # ---------------------------------------------------------------------
         screen_percentile = (df_raw['daily_screen_hours'] < user_screen).mean() * 100
         anxiety_percentile = (df_raw['anxiety_score_0to27'] < user_anxiety).mean() * 100
         sleep_percentile = (df_raw['avg_sleep_hours'] < user_sleep).mean() * 100
 
         # ---------------------------------------------------------------------
-        # 3. INSIGHT: Peer Cohort Filtering (Same Age Bracket & Primary Platform)
+        # 3. INSIGHT: Peer Cohort Filtering (Same Age Bracket & Primary Platform)[cite: 6]
         # ---------------------------------------------------------------------
         peer_cohort = df_raw[
             (df_raw['age'] >= user_age - 5) & 
@@ -586,7 +612,7 @@ elif page == "Self-Assessment & Recommendations":
         peer_avg_sleep = peer_cohort['avg_sleep_hours'].mean()
         peer_avg_anxiety = peer_cohort['anxiety_score_0to27'].mean()
 
-        # Display Top Summary Cards
+        # Display Top Summary Cards[cite: 6]
         st.subheader("Diagnostic Wellbeing Score & Peer Percentiles")
         c1, c2, c3, c4 = st.columns(4)
 
@@ -629,11 +655,11 @@ elif page == "Self-Assessment & Recommendations":
         st.markdown("<br>", unsafe_allow_html=True)
 
         # ---------------------------------------------------------------------
-        # 4. VISUAL: Profile Overlay Radar Chart vs. Demographic Cohort
+        # 4. VISUAL: Profile Overlay Radar Chart vs. Demographic Cohort[cite: 6]
         # ---------------------------------------------------------------------
         st.subheader(f"Profile Comparison vs. Peers ({user_platform} Users Aged {user_age-5}-{user_age+5})")
 
-        # Normalize metrics to 0-10 scale for visual radar comparison
+        # Normalize metrics to 0-10 scale for visual radar comparison[cite: 6]
         user_s_norm = max(0, min(10, (12 - user_screen) / 12 * 10))
         peer_s_norm = max(0, min(10, (12 - peer_avg_screen) / 12 * 10))
 
@@ -683,7 +709,7 @@ elif page == "Self-Assessment & Recommendations":
             st.write(f"- **Physical Activity:** You exercise **{abs(user_activity - peer_cohort['physical_activity_days_per_week'].mean()):.1f} days {'more' if user_activity > peer_cohort['physical_activity_days_per_week'].mean() else 'less'}** per week than peers.")
 
         # ---------------------------------------------------------------------
-        # 5. INSIGHT: Tailored Action Roadmap & Predictive Impact
+        # 5. INSIGHT: Tailored Action Roadmap & Predictive Impact[cite: 6]
         # ---------------------------------------------------------------------
         st.subheader("Data-Driven Action Roadmap & Projected Impact")
 
